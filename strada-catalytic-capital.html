@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strada Catalytic Capital Fund</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --midnight: #1c252d;
+    --ocean: #009ba5;
+    --ocean-shadow: #008c9b;
+    --pine: #007a58;
+    --pine-shadow: #006b4e;
+    --vine: #4fcb00;
+    --sky: #00fffb;
+    --ember: #fc4c3a;
+    --mist: #ced2d5;
+    --mist-light: #f5f6f7;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', 'Century Gothic', sans-serif;
+    color: var(--midnight);
+    background: var(--white);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--midnight);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--mist);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sky); }
+
+  /* HERO */
+  .hero {
+    background: var(--midnight);
+    padding: 90px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -40px;
+    width: 520px; height: 520px;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(0,155,165,0.12) 18px,
+      rgba(0,155,165,0.12) 20px
+    );
+    transform: rotate(15deg);
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--vine);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-rule {
+    width: 80px; height: 3px;
+    background: var(--ocean);
+    margin-bottom: 1.5rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: #a4a8ab;
+    max-width: 620px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat-val {
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ocean);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.8rem;
+    color: #777c81;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* SECTION STRUCTURE */
+  section {
+    padding: 80px 5%;
+  }
+  section:nth-child(even) {
+    background: var(--mist-light);
+  }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: Georgia, serif;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: var(--midnight);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-rule {
+    width: 60px; height: 3px;
+    margin-bottom: 1.8rem;
+  }
+  .section-rule.ocean { background: var(--ocean); }
+  .section-rule.pine  { background: var(--pine); }
+  .section-rule.ember { background: var(--ember); }
+  .section-rule.vine  { background: var(--vine); }
+  .section-body {
+    font-size: 1rem;
+    color: #495157;
+    max-width: 760px;
+    font-weight: 300;
+  }
+  .section-body p + p { margin-top: 1rem; }
+
+  /* TWO-COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  /* THESIS BAND */
+  .thesis-band {
+    background: var(--pine);
+    padding: 60px 5%;
+    position: relative;
+    overflow: hidden;
+  }
+  .thesis-band::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -60px;
+    width: 400px; height: 400px;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 16px,
+      rgba(255,255,255,0.06) 16px,
+      rgba(255,255,255,0.06) 18px
+    );
+  }
+  .thesis-band .section-eyebrow { color: var(--vine); }
+  .thesis-band .section-title { color: var(--white); }
+  .thesis-band .section-rule { background: var(--vine); }
+  .thesis-band .section-body { color: rgba(255,255,255,0.82); max-width: 800px; }
+  .barbell {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    max-width: 900px;
+  }
+  .barbell-end {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .barbell-end h4 {
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .barbell-end p { font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+  .barbell-middle {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--vine);
+    border-radius: 12px;
+    min-width: 180px;
+  }
+  .barbell-middle h4 {
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    color: var(--midnight);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .barbell-middle p { font-size: 0.8rem; color: var(--midnight); font-weight: 500; }
+  @media (max-width: 768px) {
+    .barbell { grid-template-columns: 1fr; }
+  }
+
+  /* FUND STRUCTURE */
+  .structure-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 900px) {
+    .structure-cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 580px) {
+    .structure-cards { grid-template-columns: 1fr; }
+  }
+  .scard {
+    border-radius: 12px;
+    padding: 1.8rem;
+    border-top: 4px solid transparent;
+  }
+  .scard.ocean { background: var(--white); border-color: var(--ocean); box-shadow: 0 2px 16px rgba(0,155,165,0.08); }
+  .scard.pine  { background: var(--white); border-color: var(--pine);  box-shadow: 0 2px 16px rgba(0,122,88,0.08); }
+  .scard.ember { background: var(--white); border-color: var(--ember); box-shadow: 0 2px 16px rgba(252,76,58,0.08); }
+  .scard h4 {
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    color: var(--midnight);
+    margin-bottom: 0.6rem;
+  }
+  .scard p { font-size: 0.9rem; color: #495157; font-weight: 300; }
+  .scard .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.8rem;
+  }
+  .scard.ocean .tag { background: rgba(0,155,165,0.1); color: var(--ocean); }
+  .scard.pine .tag  { background: rgba(0,122,88,0.1);  color: var(--pine); }
+  .scard.ember .tag { background: rgba(252,76,58,0.1); color: var(--ember); }
+
+  /* PORTFOLIO SPLIT */
+  .portfolio-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 700px) { .portfolio-split { grid-template-columns: 1fr; } }
+  .psplit {
+    border-radius: 12px;
+    padding: 2rem;
+    color: var(--white);
+  }
+  .psplit.for-profit { background: var(--ocean); }
+  .psplit.nonprofit  { background: var(--pine); }
+  .psplit h4 {
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+  .psplit .rate {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: Georgia, serif;
+    display: block;
+    margin: 0.8rem 0 0.4rem;
+  }
+  .psplit ul {
+    list-style: none;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+  .psplit ul li {
+    padding: 0.35rem 0;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-weight: 300;
+  }
+  .psplit ul li:first-child { border-top: none; }
+  .psplit .target-share {
+    font-size: 0.78rem;
+    opacity: 0.8;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* FOCUS AREAS */
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 1000px) { .focus-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px)  { .focus-grid { grid-template-columns: 1fr 1fr; } }
+  .fcard {
+    background: var(--midnight);
+    border-radius: 12px;
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .fcard:hover { transform: translateY(-4px); }
+  .fcard::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .fcard:nth-child(1)::after { background: var(--ocean); }
+  .fcard:nth-child(2)::after { background: var(--vine); }
+  .fcard:nth-child(3)::after { background: var(--ember); }
+  .fcard:nth-child(4)::after { background: var(--pine); }
+  .fcard:nth-child(5)::after { background: var(--sky); }
+  .fcard .icon { font-size: 1.8rem; margin-bottom: 0.8rem; display: block; }
+  .fcard h5 {
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .fcard p { font-size: 0.8rem; color: #777c81; font-weight: 300; }
+
+  /* IMPACT FRAMEWORK */
+  .impact-rows {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .irow {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 1px 8px rgba(28,37,45,0.06);
+  }
+  @media (max-width: 600px) { .irow { grid-template-columns: 1fr; } }
+  .irow-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--midnight);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .irow-label span.dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .irow-desc { font-size: 0.88rem; color: #495157; font-weight: 300; }
+
+  /* INVESTOR TERMS */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 640px) { .terms-grid { grid-template-columns: 1fr; } }
+  .tcard {
+    background: var(--midnight);
+    border-radius: 12px;
+    padding: 1.8rem;
+  }
+  .tcard .tcard-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin-bottom: 0.5rem;
+  }
+  .tcard .tcard-value {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .tcard .tcard-sub { font-size: 0.83rem; color: #777c81; font-weight: 300; }
+
+  /* GOVERNANCE */
+  .gov-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 700px) { .gov-steps { grid-template-columns: 1fr; } }
+  .gstep {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    border-left: 4px solid var(--ocean);
+    box-shadow: 0 2px 12px rgba(0,155,165,0.08);
+  }
+  .gstep:nth-child(2) { border-color: var(--pine); }
+  .gstep:nth-child(3) { border-color: var(--vine); }
+  .gstep .num {
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--mist);
+    margin-bottom: 0.4rem;
+  }
+  .gstep h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--midnight); }
+  .gstep p  { font-size: 0.85rem; color: #495157; font-weight: 300; }
+
+  /* FAQ */
+  .faq-list { margin-top: 2rem; }
+  .faq-item {
+    border-bottom: 1px solid #e2e4e6;
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 1.2rem 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--midnight);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .faq-q:hover { color: var(--ocean); }
+  .faq-icon {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--ocean);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .faq-a {
+    display: none;
+    padding: 0 0 1.2rem;
+    font-size: 0.92rem;
+    color: #495157;
+    font-weight: 300;
+    max-width: 760px;
+  }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  /* CTA */
+  .cta-band {
+    background: var(--ocean);
+    padding: 70px 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -60px;
+    width: 350px; height: 350px;
+    background: repeating-linear-gradient(
+      40deg,
+      transparent,
+      transparent 15px,
+      rgba(255,255,255,0.07) 15px,
+      rgba(255,255,255,0.07) 17px
+    );
+  }
+  .cta-band h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--white);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cta-band p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.82);
+    max-width: 560px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+    position: relative;
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 36px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .btn-white { background: var(--white); color: var(--ocean); }
+  .btn-white:hover { background: var(--mist-light); }
+  .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.5); margin-left: 1rem; }
+  .btn-outline:hover { border-color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    background: var(--midnight);
+    padding: 40px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .footer-note { font-size: 0.78rem; color: #777c81; max-width: 540px; font-weight: 300; }
+
+  /* QUOTE PULL */
+  .pull-quote {
+    border-left: 4px solid var(--ember);
+    padding: 1.2rem 1.8rem;
+    margin: 2rem 0;
+    background: rgba(252,76,58,0.04);
+    border-radius: 0 8px 8px 0;
+  }
+  .pull-quote p {
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--midnight);
+    line-height: 1.6;
+  }
+
+  /* SCROLL SMOOTH */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">strada</span>
+  <ul class="nav-links">
+    <li><a href="#thesis">Thesis</a></li>
+    <li><a href="#structure">Structure</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#terms">Terms</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Strada Education Foundation · February 2026</div>
+  <h1>The Catalytic Capital Fund</h1>
+  <div class="hero-rule"></div>
+  <p>An impact credit strategy to unlock the missing middle in the education-to-opportunity ecosystem — providing flexible, non-predatory debt capital to the organizations most essential to systems change.</p>
+  <div class="hero-stats">
+    <div>
+      <span class="hero-stat-val">$25M</span>
+      <span class="hero-stat-label">Target Fund Size</span>
+    </div>
+    <div>
+      <span class="hero-stat-val">$10M</span>
+      <span class="hero-stat-label">Initial Close Target</span>
+    </div>
+    <div>
+      <span class="hero-stat-val">Up to 2%</span>
+      <span class="hero-stat-label">Investor Return</span>
+    </div>
+    <div>
+      <span class="hero-stat-val">7 Years</span>
+      <span class="hero-stat-label">Fund Life</span>
+    </div>
+  </div>
+</div>
+
+<!-- THESIS BAND -->
+<div class="thesis-band" id="thesis">
+  <div class="section-eyebrow">Investment Thesis</div>
+  <h2 class="section-title">There is a missing middle — and it matters.</h2>
+  <div class="section-rule"></div>
+  <p class="section-body">The organizations doing the most important work to connect education and employment face a persistent capital gap. Grants can't scale them. Venture capital doesn't fit their models. Traditional lenders require collateral they don't have. The result: high-impact nonprofits remain trapped in the nonprofit starvation cycle, and strong for-profit businesses relying on government contracts are pushed toward predatory online lenders charging 42% or more.</p>
+  <p class="section-body" style="margin-top:1rem;">The Catalytic Capital Fund addresses this market failure by deploying flexible, cash-flow-based debt — priced fairly, structured creatively, and underwritten for impact-first models. It is designed to fill the gap between philanthropic capital and market-rate financing, recycling capital to multiply impact over time.</p>
+
+  <div class="barbell">
+    <div class="barbell-end">
+      <h4>Philanthropic Capital</h4>
+      <p>Non-recoverable grants. Not scalable or sustainable on their own.</p>
+    </div>
+    <div class="barbell-middle">
+      <h4>The Missing Middle</h4>
+      <p>Impact credit · Patient capital · Creative structuring</p>
+    </div>
+    <div class="barbell-end">
+      <h4>Market-Rate Capital</h4>
+      <p>Commercial debt &amp; VC. Not built for impact-first models.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FUND STRUCTURE -->
+<section id="structure">
+  <div class="section-eyebrow">Fund Structure</div>
+  <h2 class="section-title">A purpose-built vehicle with three layers of oversight.</h2>
+  <div class="section-rule ocean"></div>
+  <p class="section-body">The Strada Catalytic Capital Fund, LLC is a wholly owned subsidiary of Impact Charitable, a 501(c)(3) public charity. It operates as a disregarded entity for tax purposes and is managed by Mission Driven Finance (MDF) as Investment Manager and loan servicer. Strada anchors the fund with a commitment of up to $7.5M — no more than 33.33% of total investor commitments.</p>
+
+  <div class="structure-cards">
+    <div class="scard ocean">
+      <span class="tag">Strategic Sponsor</span>
+      <h4>Strada Education Foundation</h4>
+      <p>Drives pipeline sourcing, initial impact &amp; management screening, impact measurement, learning dissemination, and field building. Retains MDF as Investment Manager.</p>
+    </div>
+    <div class="scard pine">
+      <span class="tag">Investment Manager</span>
+      <h4>Mission Driven Finance (MDF)</h4>
+      <p>Independent investment advisor. Conducts full credit underwriting, loan servicing, back-office administration, and portfolio management. Final investment authority rests with MDF's Investment Committee.</p>
+    </div>
+    <div class="scard ember">
+      <span class="tag">Fiscal Sponsor</span>
+      <h4>Impact Charitable</h4>
+      <p>Parent 501(c)(3) entity. Ensures charitability compliance, tax oversight, and acts as the Fund's ultimate fiduciary for charitable purposes. Has already launched five impact-first funds, mobilizing $20M+ to date.</p>
+    </div>
+  </div>
+
+  <div class="pull-quote" style="margin-top:2.5rem; max-width:760px;">
+    <p>"Conflicts of interest are managed through independence: MDF acts as an independent investment advisor with its own Investment Committee, ensuring no inherent conflict when Strada wears multiple hats as investor and sourcing driver."</p>
+  </div>
+</section>
+
+<!-- PORTFOLIO STRATEGY -->
+<section id="portfolio" style="background: var(--mist-light);">
+  <div class="section-eyebrow">Portfolio Strategy</div>
+  <h2 class="section-title">Right-sized risk. Not concessionary capital.</h2>
+  <div class="section-rule pine"></div>
+  <p class="section-body">The Fund maintains a balanced portfolio of for-profit gap-filling financing and concessionary nonprofit financing — designed to recycle and return capital, multiplying the number of initiatives funded over time. No personal guarantees or credit scores are required. No prepayment penalties apply.</p>
+
+  <div class="portfolio-split">
+    <div class="psplit for-profit">
+      <span class="target-share">~50% of portfolio</span>
+      <h4>Gap-Filling For-Profit Financing</h4>
+      <span class="rate">10–12%</span>
+      <ul>
+        <li>Term loans, event-driven credit, contract &amp; revenue-based financing</li>
+        <li>No personal guarantees or credit scores required</li>
+        <li>Benchmarks below SBA average of 14%; far below online lending average of 42%</li>
+        <li>Max maturity: 60 months (target average: 36 months)</li>
+        <li>Max loan size: greater of $2M or 10% of aggregate commitments</li>
+      </ul>
+    </div>
+    <div class="psplit nonprofit">
+      <span class="target-share">~50% of portfolio</span>
+      <h4>Concessionary Nonprofit Financing</h4>
+      <span class="rate">5–7%</span>
+      <ul>
+        <li>Creative credit products tailored to nonprofit repayment realities</li>
+        <li>Underwriting specific to nonprofit cash flows &amp; governance structures</li>
+        <li>Aligns with impact-first nonprofit lending benchmarks (vs. typical CDFI 11%)</li>
+        <li>Max maturity: 60 months (target average: 48 months)</li>
+        <li>MDF has originated 75+ nonprofit loans; most borrowers had no other accessible options</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem; max-width:760px;">
+    <p class="section-body">The Fund targets two primary borrower archetypes: organizations that need to bridge a <strong>working capital gap</strong> (short-term loans tied to government contracts or grant timing), and organizations that need to <strong>grow earned revenue</strong> (longer-term loans repaid from subscription or program income). At initial close of ~$10M, approximately 20 loans are anticipated. At $25M, the Fund could support 50+ loans through recycling.</p>
+  </div>
+</section>
+
+<!-- IMPACT FOCUS AREAS -->
+<section id="impact">
+  <div class="section-eyebrow">Impact Focus Areas</div>
+  <h2 class="section-title">Five focus areas. Each a capital gap — not just a program gap.</h2>
+  <div class="section-rule ember"></div>
+  <p class="section-body">The Fund targets organizations that directly advance Strada's five focus areas, particularly for learners with the most standing in their way: first-generation students, low-income individuals, people of color, and adult learners.</p>
+
+  <div class="focus-grid">
+    <div class="fcard">
+      <span class="icon">📊</span>
+      <h5>Clear Outcomes</h5>
+      <p>Everyone has accurate information about education and employment outcomes.</p>
+    </div>
+    <div class="fcard">
+      <span class="icon">🧭</span>
+      <h5>Quality Coaching</h5>
+      <p>Everyone has coaching to map out their careers and education pathways.</p>
+    </div>
+    <div class="fcard">
+      <span class="icon">💡</span>
+      <h5>Affordability</h5>
+      <p>Everyone has access to a quality, affordable education.</p>
+    </div>
+    <div class="fcard">
+      <span class="icon">🔧</span>
+      <h5>Work-Based Learning</h5>
+      <p>All learners have access to experiences connecting education to career aspirations.</p>
+    </div>
+    <div class="fcard">
+      <span class="icon">🤝</span>
+      <h5>Employer Alignment</h5>
+      <p>Employers assess and advance individuals based on skills and experience, not only degrees.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:3.5rem;">
+    <h3 style="font-family:Georgia,serif; font-size:1.4rem; margin-bottom:0.5rem; color:var(--midnight);">Intentional Impact Underwriting</h3>
+    <div style="width:50px; height:3px; background:var(--ember); margin-bottom:1.5rem;"></div>
+    <p class="section-body" style="margin-bottom:1.5rem;">Impact underwriting is completed by Strada and evaluates every prospective borrower across six dimensions. Borrowers are expected to engage in ongoing impact measurement and reporting consistent with the Fund's impact framework.</p>
+    <div class="impact-rows">
+      <div class="irow">
+        <div class="irow-label"><span class="dot" style="background:var(--ocean);"></span>Strategic Alignment</div>
+        <div class="irow-desc">To what extent do the organization's core products and services have intended outcomes aligning with Strada's five focus areas?</div>
+      </div>
+      <div class="irow">
+        <div class="irow-label"><span class="dot" style="background:var(--pine);"></span>Priority Population</div>
+        <div class="irow-desc">How directly is the organization serving those with the most standing in their way — first-generation, low-income, people of color, adult learners?</div>
+      </div>
+      <div class="irow">
+        <div class="irow-label"><span class="dot" style="background:var(--vine);"></span>Reach</div>
+        <div class="irow-desc">What is the organization's current market share, and how many individuals does it currently reach?</div>
+      </div>
+      <div class="irow">
+        <div class="irow-label"><span class="dot" style="background:var(--ember);"></span>Contribution</div>
+        <div class="irow-desc">How significantly does the organization positively impact the people it serves?</div>
+      </div>
+      <div class="irow">
+        <div class="irow-label"><span class="dot" style="background:var(--ocean-shadow);"></span>Innovation</div>
+        <div class="irow-desc">How novel are the organization's products and services? To what extent is it filling a gap in the marketplace?</div>
+      </div>
+      <div class="irow">
+        <div class="irow-label"><span class="dot" style="background:var(--pine-shadow);"></span>Risk</div>
+        <div class="irow-desc">How resilient is the organization's intended impact to operational, financial, and external risks?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNANCE -->
+<section style="background:var(--mist-light);">
+  <div class="section-eyebrow">Governance & Diligence</div>
+  <h2 class="section-title">Three independent layers of diligence.</h2>
+  <div class="section-rule ocean"></div>
+  <p class="section-body">Every investment passes through three independent layers of review, ensuring both mission integrity and financial discipline.</p>
+  <div class="gov-steps">
+    <div class="gstep">
+      <div class="num">01</div>
+      <h4>Strada</h4>
+      <p>Screens for mission alignment, impact thesis fit, and ecosystem relevance. Pre-approves deals before they advance to the Investment Committee.</p>
+    </div>
+    <div class="gstep">
+      <div class="num">02</div>
+      <h4>Mission Driven Finance</h4>
+      <p>Conducts full credit underwriting — cash flow analysis, leverage, repayment sources, management assessment, and downside cases. IC makes the final investment decision.</p>
+    </div>
+    <div class="gstep">
+      <div class="num">03</div>
+      <h4>Impact Charitable</h4>
+      <p>Oversees charitability and tax compliance, ensuring all investments serve the Fund's 501(c)(3) charitable purposes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTOR TERMS -->
+<section id="terms">
+  <div class="section-eyebrow">Investor Terms</div>
+  <h2 class="section-title">Designed for partners, not passive LPs.</h2>
+  <div class="section-rule pine"></div>
+  <p class="section-body">The Fund is seeking like-minded funders who want to be actively engaged in building the field of alternative financing in the education-to-opportunity ecosystem. All investor capital is pari passu — Strada's anchor commitment sits on the same terms as all other noteholders.</p>
+
+  <div class="terms-grid">
+    <div class="tcard">
+      <div class="tcard-label">Fund Size & Initial Close</div>
+      <div class="tcard-value">$25M / $10M</div>
+      <div class="tcard-sub">$25M target, anchored by Strada's initial $3.3M commitment toward a $10M initial close. Strada's total commitment is up to $7.5M (≤33.33% of aggregate).</div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-label">Target Return to Investors</div>
+      <div class="tcard-value">Up to 2%</div>
+      <div class="tcard-sub">Annual simple interest on notes, investor's choice. Capital preservation is the primary objective. All investors — including Strada — receive the same terms (pari passu).</div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-label">Fund Life & Investment Period</div>
+      <div class="tcard-value">7 + 2 Years</div>
+      <div class="tcard-sub">7-year fund life with two optional 1-year extensions. 3-year investment period with recycling. Amortization: 3 years interest-only, then 4 years fully amortizing.</div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-label">Minimum Investment</div>
+      <div class="tcard-value">$1,000,000</div>
+      <div class="tcard-sub">Investors at initial close are asked to consider a co-investment grant equal to 10% of their commitment to support field-building, impact measurement, and learning dissemination.</div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-label">Management Fee</div>
+      <div class="tcard-value">2.0% / Year</div>
+      <div class="tcard-sub">Annual fee on outstanding principal. Covers fund administration, underwriting, servicing, IMM, and investor relations. Fund expenses capped at the greater of 0.50% or $75k/year.</div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-label">Expected Loss Rate</div>
+      <div class="tcard-value">~5%</div>
+      <div class="tcard-sub">Consistent with MDF's track record across 20+ impact funds and 300+ transactions. Fund model shows a slight cash buffer even under conservative assumptions.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem; max-width:760px; background:rgba(0,155,165,0.06); border-radius:12px; padding:1.8rem;">
+    <h4 style="font-size:1rem; font-weight:600; margin-bottom:0.6rem; color:var(--midnight);">Eligible Investor Types</h4>
+    <p class="section-body" style="font-size:0.9rem;">Banks and accredited institutions · Accredited families or individuals · Foundations via grants, PRIs, or MRIs · Community foundations and donor-advised fund investors. All investors must be accredited or investing through an accredited entity. The Fund, as a subsidiary of Impact Charitable, is eligible to receive grants and charitable investments.</p>
+    <p style="font-size:0.85rem; color:#009ba5; font-weight:500; margin-top:1rem;">Engagement opportunities: LPAC / Advisory role · Dealflow sharing · Deal participation beyond the fund</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--mist-light);">
+  <div class="section-eyebrow">Frequently Asked Questions</div>
+  <h2 class="section-title">What investors most want to know.</h2>
+  <div class="section-rule ember"></div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">Who has final authority over investment decisions? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Final investment decisions are governed by Mission Driven Finance's Investment Committee (IC). While Strada pre-screens deals for mission alignment, the MDF IC performs final vetting to ensure financial viability and fiduciary responsibility. This separation ensures that investment decisions are governed independently from Strada's broader philanthropic or equity interests.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">How are conflicts of interest managed? <span class="faq-icon">+</span></button>
+      <div class="faq-a">MDF acts as an independent investment advisor with its own IC to ensure no inherent conflict exists when Strada wears multiple hats as an investor and sourcing driver. This structural separation ensures that the Fund's investment decisions are made independently of Strada's broader philanthropic or equity activities.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">Why is the borrower rate meaningfully higher than the investor return? <span class="faq-icon">+</span></button>
+      <div class="faq-a">The spread between borrower rates and investor returns is consistent with market norms for impact debt funds, including CDFIs. This margin supports the Fund's operating model by covering management fees, organizational and annual expenses (audit, compliance), and expected credit losses. The Fund assumes a 5% loss rate, aligned with industry benchmarks and MDF's historical performance.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">Does Strada's anchor capital sit on the same terms as external investors? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Yes. Strada's commitment is pari passu with all other noteholders. All debt investors receive up to 2.0% annual simple interest on the same terms. Strada's total commitment is capped at no more than 33.33% of aggregate investor commitments.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">How do recycling and fund extensions work? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Proceeds received during the first 36 months may be recycled into new investments to amplify impact per dollar invested — during this period, payments to investors are interest-only. The Fund has a 7-year life with two optional 1-year extensions, which would only be exercised if a small number of troubled loans remain at end of fund life and require additional time to exit before fully returning investor capital.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">How will the philanthropic capital be used alongside the investment capital? <span class="faq-icon">+</span></button>
+      <div class="faq-a">The Fund is raising $2M in grants to support start-up costs, field building, and enhanced impact measurement. A 2.0% annual management fee covers core asset management. Grants bridge the gap between the management fee and the actual cost of high-touch sourcing, impact measurement and management, learning dissemination, and field building that wouldn't otherwise be fundable from fees alone.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">Do you anticipate pushback from boards of venture-backed for-profits? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Systematic pushback is not anticipated, as the Fund provides disciplined, non-dilutive capital that complements equity rather than substituting for it. For many venture-backed companies with revenue visibility but limited credit access, appropriately structured debt can extend runway or bridge to key milestones without additional dilution. The Fund will be selective — underwriting to sustainable cash flow or reliable revenue streams, and avoiding debt to finance structural operating deficits or speculative growth.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">What data informed the creation of this fund? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Since 2013, Strada has invested across 40+ companies and 20+ funds, generating deep lessons about the right kind of capital at the right time. In 2021–22 Strada engaged Tyton Partners to understand the capital continuum. In 2024, Strada joined Beacon Fund, GitLab Foundation, and World Education Services on a learning journey that produced the Missing Middle white paper and corresponding webinars and salons throughout 2025. This shared work confirmed clear appetite across peer funders to invest directly in impact private credit as the most mature tool in the missing middle toolkit.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h2>Ready to invest in the missing middle?</h2>
+  <p>We are seeking like-minded partners who want to deploy capital where it is truly needed — and help build the field alongside us.</p>
+  <a href="mailto:investments@stradaeducation.org" class="btn btn-white">Request Full Materials</a>
+  <a href="#faq" class="btn btn-outline">Read the FAQ</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">strada</span>
+  <p class="footer-note">This page is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy securities. Any offering will be made only through formal offering documents. This Fund is available to accredited investors only. February 2026.</p>
+</footer>
+
+<script>
+function toggleFAQ(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
